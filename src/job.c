@@ -652,8 +652,8 @@ char *serializeSdsString(char *p, sds s) {
  * job: uint32_t little endian len + actual bytes of the job body.
  *
  * nodes: List of nodes that may have a copy of the message. uint32_t
- * little endian with the count of N node names followig. Then N
- * fixed lenght node names of CLUSTER_NODE_NAMELEN characters each.
+ * little endian with the count of N node names following. Then N
+ * fixed length node names of CLUSTER_NODE_NAMELEN characters each.
  *
  * The message is concatenated to the existing sds string 'jobs'.
  * Just use sdsempty() as first argument to get a single job serialized.
@@ -796,7 +796,7 @@ job *deserializeJob(unsigned char *p, size_t len, unsigned char **next, int sert
     /* GC attempts are always reset, while the state will be likely set to
      * the caller, but otherwise, we assume the job is active if this message
      * is received from another node. When loading a message from disk instead
-     * (SER_STORAGE serializaiton type), the state is left untouched. */
+     * (SER_STORAGE serialization type), the state is left untouched. */
     if (sertype == SER_MESSAGE) j->state = JOB_STATE_ACTIVE;
     j->gc_retry = 0;
 
@@ -1470,7 +1470,7 @@ void showCommand(client *c) {
 
 /* DELJOB jobid_1 jobid_2 ... jobid_N
  *
- * Evict (and possibly remove from queue) all the jobs in memeory
+ * Evict (and possibly remove from queue) all the jobs in memory
  * matching the specified job IDs. Jobs are evicted whatever their state
  * is, since this command is mostly used inside the AOF or for debugging
  * purposes.

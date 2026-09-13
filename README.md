@@ -539,7 +539,23 @@ no `DELJOB` cluster bus message is sent to other nodes.
 
 #### `SHOW <job-id>`
 
-Describe the job.
+Describe the job, returning an array of field-value pairs. If the job is
+not found, a nil reply is returned. The returned fields are:
+
+* `id` - The job ID.
+* `queue` - The queue name, or nil if the job is not queued.
+* `state` - The job state. Can be `queued`, `active`, `error`, `done`.
+* `repl` - The number of replicas of this job.
+* `ttl` - The remaining time to live in seconds.
+* `ctime` - The job creation time as a Unix timestamp.
+* `delay` - The delay in seconds before the job is first queued.
+* `retry` - The retry time in seconds. If non-zero, the job is re-queued after delivery if not acknowledged within this time.
+* `nacks` - The number of times the job was negatively acknowledged (NACKed).
+* `additional-deliveries` - The number of additional deliveries beyond the first.
+* `nodes-delivered` - List of node IDs that have a copy of the job.
+* `nodes-confirmed` - List of node IDs that confirmed replication.
+* `next-queue-with-delay` - Next time the job will be queued, if it is not currently queued.
+* `body` - The job body.
 
 #### `QSCAN [COUNT <count>] [BUSYLOOP] [MINLEN <len>] [MAXLEN <len>] [IMPORTRATE <rate>]`
 

@@ -2635,7 +2635,12 @@ void helloCommand(client *c) {
             priority = 100;
         addReplyMultiBulkLen(c,4);
         addReplyBulkCBuffer(c,node->name,CLUSTER_NAMELEN); /* ID. */
-        addReplyBulkCString(c,node->ip); /* IP address. */
+        /* For the local node, if IP is empty, use 127.0.0.1 as a fallback
+         * to avoid confusing clients with an empty IP address. */
+        if (node == server.cluster->myself && node->ip[0] == '\0')
+            addReplyBulkCString(c,"127.0.0.1");
+        else
+            addReplyBulkCString(c,node->ip); /* IP address. */
         addReplyBulkLongLong(c,node->port); /* TCP port. */
         addReplyBulkLongLong(c,priority); /* Priority. */
     dictEndForeach

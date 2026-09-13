@@ -463,7 +463,12 @@ Disque node.
 
 #### `QLEN <queue-name>`
 
-Return the length of the queue.
+Return the length of the queue on the local node only. In a cluster,
+QLEN returns the number of jobs queued on the node being queried, not
+the total across the cluster. Jobs may exist on other nodes and be
+accessible via `GETJOB`, even if QLEN returns 0 on a particular node.
+To get the full queue length across the cluster, sum QLEN from each
+node or use QSTAT on nodes that have the queue active.
 
 #### `QSTAT <queue-name>`
 

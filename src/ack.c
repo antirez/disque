@@ -255,12 +255,12 @@ void ackjobCommand(client *c) {
  *
  * Performs a fast acknowledge of the specified jobs.
  * A fast acknowledge does not really attempt to make sure all the nodes
- * that may have a copy recive the ack. The job is just discarded and
+ * that may have a copy receive the ack. The job is just discarded and
  * a best-effort DELJOB is sent to all the nodes that may have a copy
  * without caring if they receive or not the message.
  *
  * This command will more likely result in duplicated messages delivery
- * during network partiitons, but uses less messages compared to ACKJOB.
+ * during network partitions, but uses less messages compared to ACKJOB.
  *
  * If a job is not known, a cluster-wide DELJOB is broadcasted.
  *

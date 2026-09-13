@@ -253,10 +253,10 @@ void loadServerConfigFromString(char *config) {
         } else if (!strcasecmp(argv[0],"maxmemory") && argc == 2) {
             /* To check for negative values, we need a long long first */
             long long maxmemory = memtoll(argv[1],NULL);
-            server.maxmemory = maxmemory;
             if (maxmemory <= 0) {
                 err = "You need to specify a memory limit greater than zero"; goto loaderr;
             }
+            server.maxmemory = maxmemory;
         } else if (!strcasecmp(argv[0],"maxmemory-policy") && argc == 2) {
             server.maxmemory_policy =
                 configEnumGetValue(maxmemory_policy_enum,argv[1]);

@@ -375,6 +375,8 @@ if the timeout is reached. A single job per call is returned unless a count grea
 
 If there are no jobs for the specified queues, the command blocks, and messages are exchanged with other nodes, in order to move messages about these queues to this node, so that the client can be served.
 
+**Important:** After successfully processing a job, you **must** send an `ACKJOB` or `FASTACK` command to acknowledge the job. Without acknowledgement, the job will be retried after the retry period (default 5 minutes) and could be delivered again. See the `ACKJOB` and `FASTACK` commands below for details.
+
 Options:
 
 * **NOHANG**: Ask the command to not block even if there are no jobs in all the specified queues. This way the caller can just check if there are available jobs without blocking at all.

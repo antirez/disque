@@ -788,8 +788,8 @@ job *deserializeJob(unsigned char *p, size_t len, unsigned char **next, int sert
     }
     memrev32ifbe(j->delay);
     memrev32ifbe(j->retry);
-    memrev16ifbe(&sj->num_nacks);
-    memrev16ifbe(&sj->num_deliv);
+    memrev16ifbe(&j->num_nacks);
+    memrev16ifbe(&j->num_deliv);
     p += JOB_STRUCT_SER_LEN;
     len -= JOB_STRUCT_SER_LEN;
 

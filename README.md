@@ -461,6 +461,13 @@ ports, and priority (lower is better, means a node is more available).
 Clients should use this as a handshake command when connecting with a
 Disque node.
 
+#### `PING [message]`
+
+Returns PONG if no argument is provided, otherwise returns the given message.
+This command is useful for testing client connections and measuring latency.
+Clients can use this to check if the server is alive and to detect connection
+timeouts.
+
 #### `QLEN <queue-name>`
 
 Return the length of the queue.

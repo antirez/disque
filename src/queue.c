@@ -846,7 +846,7 @@ void getjobCommand(client *c) {
  * NOTE: Even jobs with retry set to 0 are enqueued! Be aware that
  * using this command may violate the at-most-once contract.
  *
- * Return the number of jobs actually move from active to queued state.
+ * Return the number of jobs actually moved from active to queued state.
  *
  * The difference between ENQUEUE and NACK is that the latter will propagate
  * cluster messages in a way that makes the nacks counter in the receiver

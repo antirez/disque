@@ -241,7 +241,7 @@ job *createJob(char *id, int state, int ttl, int retry) {
     j->nodes_delivered = dictCreate(&clusterNodesDictType,NULL);
     j->nodes_confirmed = NULL; /* Only created later on-demand. */
     j->awakeme = 0; /* Not yet registered in awakeme skiplist. */
-    /* Number of NACKs and additiona deliveries start at zero and
+    /* Number of NACKs and additional deliveries start at zero and
      * are incremented as QUEUED messages are received or sent. */
     j->num_nacks = 0;
     j->num_deliv = 0;
